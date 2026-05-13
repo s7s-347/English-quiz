@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Review – Adjectives, Animals & Food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --card: #1c2128;
+    --border: #30363d;
+    --accent: #3b82f6;
+    --accent2: #8b5cf6;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --gold: #f59e0b;
+    --radius: 16px;
+  }
+  [data-theme="light"] {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --border: #d0d7de;
+    --text: #1f2328;
+    --muted: #57606a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background .3s, color .3s;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,17,23,.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    flex-wrap: wrap;
+  }
+  [data-theme="light"] header { background: rgba(246,248,250,.92); }
+  .logo { font-size: 1.05rem; font-weight: 800; color: var(--accent); letter-spacing: -.3px; }
+  .logo span { color: var(--accent2); }
+  .header-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn-icon {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px; padding: 7px 14px; font-size: .82rem;
+    font-family: inherit; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    transition: all .2s; font-weight: 600;
+  }
+  .btn-icon:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .progress-bar-wrap { width: 100%; max-width: 300px; }
+  .progress-bar-track { background: var(--border); border-radius: 99px; height: 7px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg,var(--accent),var(--accent2)); transition: width .4s ease; }
+  .progress-label { font-size: .75rem; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 52px 20px 32px;
+    background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(59,130,246,.12) 0%, transparent 70%);
+  }
+  .hero h1 { font-size: clamp(1.5rem,4vw,2.4rem); font-weight: 900; line-height: 1.25; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { color: var(--muted); margin-top: 10px; font-size: .95rem; }
+  .chapter-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+  .tab-btn {
+    padding: 8px 20px; border-radius: 99px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--muted); font-family: inherit; font-size: .85rem; font-weight: 700;
+    cursor: pointer; transition: all .2s;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* ── QUIZ GRID ── */
+  .quiz-section { padding: 24px 16px 60px; max-width: 900px; margin: 0 auto; }
+  .section-title {
+    font-size: 1.05rem; font-weight: 800; color: var(--accent2);
+    margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title .badge {
+    background: var(--accent2); color: #fff; border-radius: 8px;
+    padding: 2px 10px; font-size: .72rem;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--card); border: 1.5px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 16px; overflow: hidden;
+    transition: border-color .25s, box-shadow .25s;
+    animation: cardIn .35s ease both;
+  }
+  @keyframes cardIn { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+  .q-card:hover { border-color: var(--accent); box-shadow: 0 4px 24px rgba(59,130,246,.1); }
+  .q-header {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 18px 20px 14px; cursor: pointer; user-select: none;
+  }
+  .q-num {
+    min-width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg,var(--accent),var(--accent2));
+    color: #fff; font-weight: 800; font-size: .82rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .q-text { font-size: .95rem; font-weight: 700; line-height: 1.6; flex: 1; }
+  .q-type {
+    font-size: .68rem; font-weight: 700; padding: 3px 9px; border-radius: 7px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .q-type.mcq  { background: rgba(59,130,246,.15); color: var(--accent); }
+  .q-type.open { background: rgba(139,92,246,.15); color: var(--accent2); }
+  .q-body { padding: 0 20px 18px; }
+
+  /* OPTIONS */
+  .options { display: grid; gap: 8px; margin-top: 4px; }
+  .opt {
+    padding: 10px 16px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface); cursor: pointer; font-family: inherit;
+    font-size: .88rem; font-weight: 600; color: var(--text);
+    display: flex; align-items: center; gap: 10px; transition: all .18s; text-align: left;
+    width: 100%;
+  }
+  .opt:hover { border-color: var(--accent); background: rgba(59,130,246,.07); }
+  .opt.correct { border-color: var(--green); background: rgba(34,197,94,.1); color: var(--green); }
+  .opt.wrong   { border-color: var(--red);   background: rgba(239,68,68,.1);  color: var(--red); }
+  .opt-letter {
+    min-width: 26px; height: 26px; border-radius: 7px; background: var(--border);
+    font-weight: 800; font-size: .78rem; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt.correct .opt-letter { background: var(--green); color: #fff; }
+  .opt.wrong   .opt-letter { background: var(--red);   color: #fff; }
+
+  /* ANSWER REVEAL */
+  .answer-box {
+    margin-top: 10px; padding: 12px 16px; border-radius: 10px;
+    background: rgba(59,130,246,.08); border: 1px solid rgba(59,130,246,.2);
+    font-size: .86rem; line-height: 1.7; display: none;
+  }
+  .answer-box.visible { display: block; }
+  .answer-box strong { color: var(--accent); }
+  .reveal-btn {
+    margin-top: 10px; padding: 8px 18px; border-radius: 9px;
+    border: 1.5px solid var(--accent); background: transparent; color: var(--accent);
+    font-family: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; transition: all .18s;
+  }
+  .reveal-btn:hover { background: var(--accent); color: #fff; }
+
+  /* FEEDBACK PANEL */
+  .fb-panel {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    display: flex; gap: 10px; align-items: flex-start;
+    animation: fbSlide .22s ease both;
+    line-height: 1.65; font-size: .87rem;
+  }
+  @keyframes fbSlide { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .fb-panel.fb-correct { background: rgba(34,197,94,.08); border: 1.5px solid rgba(34,197,94,.28); }
+  .fb-panel.fb-wrong   { background: rgba(239,68,68,.07);  border: 1.5px solid rgba(239,68,68,.22); }
+  .fb-icon { font-size: 1.15rem; margin-top: 1px; flex-shrink: 0; }
+  .fb-panel.fb-correct .fb-icon { color: var(--green); }
+  .fb-panel.fb-wrong   .fb-icon { color: var(--red); }
+  .fb-text strong { font-weight: 800; }
+  .fb-panel.fb-correct .fb-text strong { color: var(--green); }
+  .fb-panel.fb-wrong   .fb-text strong { color: var(--red); }
+
+  .change-hint { font-size: .73rem; color: var(--muted); margin-top: 8px; display: flex; align-items: center; gap: 5px; }
+
+  /* CONTROLS ROW */
+  .controls-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 26px; }
+  .btn-primary {
+    padding: 11px 26px; border-radius: 11px; background: var(--accent);
+    color: #fff; border: none; font-family: inherit; font-size: .92rem; font-weight: 800;
+    cursor: pointer; transition: all .2s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-secondary {
+    padding: 11px 26px; border-radius: 11px; background: var(--surface);
+    color: var(--text); border: 1.5px solid var(--border); font-family: inherit;
+    font-size: .92rem; font-weight: 700; cursor: pointer; transition: all .2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SCOREBOARD */
+  .scoreboard {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 28px; text-align: center; margin-bottom: 24px; display: none;
+  }
+  .scoreboard.visible { display: block; }
+  .score-big   { font-size: 3rem; font-weight: 900; color: var(--accent); }
+  .score-label { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+
+  /* MODE TABS */
+  .mode-tabs {
+    display: flex; gap: 0; border: 1.5px solid var(--border); border-radius: 13px;
+    overflow: hidden; margin: 0 auto; width: fit-content;
+  }
+  .mode-tab {
+    padding: 9px 22px; background: transparent; border: none;
+    font-family: inherit; font-size: .88rem; font-weight: 700; color: var(--muted);
+    cursor: pointer; transition: all .2s; border-right: 1px solid var(--border);
+  }
+  .mode-tab:last-child { border-right: none; }
+  .mode-tab.active { background: var(--accent); color: #fff; }
+
+  /* RANDOM QUIZ */
+  #randomQuiz { display: none; }
+  .rq-wrap { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
+  .rq-progress { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-size: .85rem; color: var(--muted); font-weight: 700; }
+  .rq-dots { display: flex; gap: 5px; flex-wrap: wrap; max-width: 400px; }
+  .rq-dot { width: 13px; height: 13px; border-radius: 50%; background: var(--border); transition: background .3s; flex-shrink: 0; }
+  .rq-dot.correct { background: var(--green); }
+  .rq-dot.wrong   { background: var(--red); }
+  .rq-dot.current { background: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,.3); }
+
+  .rq-card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 20px;
+    padding: 26px 24px; transition: border-color .25s;
+  }
+  .rq-card.answered-correct { border-color: var(--green); }
+  .rq-card.answered-wrong   { border-color: var(--red); }
+  .rq-qnum     { font-size: .78rem; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+  .rq-question { font-size: 1.05rem; font-weight: 800; line-height: 1.65; margin-bottom: 20px; }
+  .rq-options  { display: grid; gap: 9px; }
+  .rq-opt {
+    padding: 12px 16px; border-radius: 12px; border: 1.5px solid var(--border);
+    background: var(--surface); cursor: pointer; font-family: inherit;
+    font-size: .9rem; font-weight: 600; color: var(--text);
+    display: flex; align-items: center; gap: 10px; transition: all .18s; text-align: left; width: 100%;
+  }
+  .rq-opt:hover:not(:disabled) { border-color: var(--accent); background: rgba(59,130,246,.07); }
+  .rq-opt.correct { border-color: var(--green); background: rgba(34,197,94,.12); color: var(--green); pointer-events: none; }
+  .rq-opt.wrong   { border-color: var(--red);   background: rgba(239,68,68,.12);  color: var(--red);   pointer-events: none; }
+  .rq-opt.dim     { opacity: .4; pointer-events: none; }
+  .rq-opt-letter  { min-width: 28px; height: 28px; border-radius: 8px; background: var(--border); font-weight: 800; font-size: .8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .rq-opt.correct .rq-opt-letter { background: var(--green); color: #fff; }
+  .rq-opt.wrong   .rq-opt-letter { background: var(--red);   color: #fff; }
+
+  .rq-feedback { margin-top: 14px; padding: 12px 16px; border-radius: 12px; font-size: .86rem; line-height: 1.65; display: none; }
+  .rq-feedback.show        { display: block; }
+  .rq-feedback.correct-fb  { background: rgba(34,197,94,.1);  border: 1px solid rgba(34,197,94,.3);  color: var(--green); }
+  .rq-feedback.wrong-fb    { background: rgba(239,68,68,.1);  border: 1px solid rgba(239,68,68,.3);  color: var(--red); }
+
+  .rq-nav { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+  .btn-nav {
+    padding: 10px 20px; border-radius: 10px; font-family: inherit; font-size: .88rem; font-weight: 700;
+    cursor: pointer; transition: all .2s; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--text);
+  }
+  .btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-nav.next  { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-nav.next:hover { background: var(--accent2); border-color: var(--accent2); }
+  .btn-nav:disabled { opacity: .35; cursor: default; pointer-events: none; }
+
+  .rq-score-board { background: var(--card); border: 2px solid var(--accent); border-radius: 20px; padding: 36px 28px; text-align: center; max-width: 460px; margin: 0 auto; }
+  .rq-score-big   { font-size: 4rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .rq-score-sub   { font-size: 1rem; color: var(--muted); margin-top: 8px; }
+  .rq-score-emoji { font-size: 2rem; margin: 18px 0 10px; }
+
+  footer { text-align: center; padding: 24px; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--border); }
+
+  @media(max-width:600px) {
+    .options { grid-template-columns: 1fr; }
+    .hero { padding: 36px 16px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">📚 English <span>Review</span></div>
+  <div class="header-controls">
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span id="progressText">0 / 0</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+    <button class="btn-icon" onclick="toggleTheme()">🌙 Theme</button>
+    <button class="btn-icon" onclick="resetAll()">🔄 Reset</button>
+  </div>
+</header>
+
+<div class="hero">
+  <h1>Units <em>11 · Food · Phrasal Verbs</em></h1>
+  <p>Interactive review questions – choose your answer and reveal the explanation</p>
+  <div class="mode-tabs" style="margin-bottom:18px">
+    <button class="mode-tab active" id="modeBrowse" onclick="switchMode('browse')">📚 Browse Questions</button>
+    <button class="mode-tab" id="modeRandom" onclick="switchMode('random')">🎲 Random Quiz</button>
+  </div>
+  <div id="chapterTabs" class="chapter-tabs">
+    <button class="tab-btn active" onclick="filterChapter('all',this)">All</button>
+    <button class="tab-btn" onclick="filterChapter('adj',this)">Adjectives (Unit 11)</button>
+    <button class="tab-btn" onclick="filterChapter('conj',this)">Both / Neither / Either</button>
+    <button class="tab-btn" onclick="filterChapter('food',this)">Food Vocabulary</button>
+    <button class="tab-btn" onclick="filterChapter('pv',this)">Phrasal Verbs</button>
+    <button class="tab-btn" onclick="filterChapter('qty',this)">Quantity Expressions</button>
+  </div>
+</div>
+
+<div id="browseView">
+  <div class="quiz-section" id="quizContainer"></div>
+</div>
+
+<div id="randomQuiz">
+  <div class="rq-wrap">
+    <div id="rqSetup" style="text-align:center;padding:40px 20px">
+      <div style="font-size:3rem;margin-bottom:16px">🎲</div>
+      <h2 style="font-size:1.45rem;font-weight:900;margin-bottom:10px">Random Quiz</h2>
+      <p style="color:var(--muted);margin-bottom:26px;line-height:1.7">Choose a topic and press Start — you'll get multiple-choice questions in a random order with instant feedback for each one.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px">
+        <button class="tab-btn active" onclick="setRqFilter('all',this)">All</button>
+        <button class="tab-btn" onclick="setRqFilter('adj',this)">Adjectives</button>
+        <button class="tab-btn" onclick="setRqFilter('conj',this)">Both / Neither / Either</button>
+        <button class="tab-btn" onclick="setRqFilter('food',this)">Food</button>
+        <button class="tab-btn" onclick="setRqFilter('pv',this)">Phrasal Verbs</button>
+        <button class="tab-btn" onclick="setRqFilter('qty',this)">Quantity</button>
+      </div>
+      <button class="btn-primary" style="font-size:1rem;padding:13px 34px" onclick="startRandom()">🚀 Start Quiz</button>
+    </div>
+    <div id="rqGame" style="display:none">
+      <div class="rq-progress">
+        <span id="rqCounter">Question 1 / 10</span>
+        <div class="rq-dots" id="rqDots"></div>
+      </div>
+      <div class="rq-card" id="rqCard">
+        <div class="rq-qnum" id="rqQnum"></div>
+        <div class="rq-question" id="rqQuestion"></div>
+        <div class="rq-options" id="rqOptions"></div>
+        <div class="rq-feedback" id="rqFeedback"></div>
+      </div>
+      <div class="rq-nav">
+        <button class="btn-nav" id="rqPrev" onclick="rqNav(-1)">← Previous</button>
+        <button class="btn-nav next" id="rqNext" onclick="rqNav(1)">Next →</button>
+      </div>
+    </div>
+    <div id="rqResult" style="display:none;padding:20px 0">
+      <div class="rq-score-board">
+        <div class="rq-score-emoji" id="rqEmoji">🏆</div>
+        <div class="rq-score-big" id="rqScoreBig">0 / 0</div>
+        <div class="rq-score-sub" id="rqScoreSub">Correct answers</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px">
+          <button class="btn-primary" onclick="startRandom()">🔁 Try Again</button>
+          <button class="btn-secondary" onclick="reviewRandom()">📋 Review Answers</button>
+          <button class="btn-secondary" onclick="switchMode('browse')">📚 Browse Mode</button>
+        </div>
+      </div>
+      <div id="rqReview" style="display:none;margin-top:28px"></div>
+    </div>
+  </div>
+</div>
+
+<footer>English Review · Unit 11 Amazing Animals · Food · Phrasal Verbs · Quantity Expressions</footer>
+
+<script>
+let answered = {};
+let currentFilter = 'all';
+let currentMode = 'browse';
+
+const questions = [
+
+  // ── ADJECTIVES — POSITION ──
+  { chapter:'adj', section:'Adjectives — Position', type:'mcq',
+    q:'Where can adjectives be placed in a sentence?',
+    opts:['Only before the noun','Only after the verb be','After the verb be OR before a noun','Only at the start of a sentence'],
+    answer:2,
+    explain:'Adjectives have two positions: attributive (before a noun, e.g. "intelligent animals") and predicative (after the verb be, e.g. "Dolphins are intelligent").' },
+
+  { chapter:'adj', section:'Adjectives — Position', type:'mcq',
+    q:'"Dolphins are intelligent." Here "intelligent" is in the ___ position.',
+    opts:['Attributive (before a noun)','Predicative (after the verb be)','Adverbial','Subject'],
+    answer:1,
+    explain:'When an adjective follows the verb be (or a linking verb) it is in the predicative position. It still describes the subject.' },
+
+  { chapter:'adj', section:'Adjectives — Position', type:'mcq',
+    q:'"Tigers are very independent animals." Where is the adjective placed?',
+    opts:['After the verb be with no noun following','Before the noun "animals"','At the end of the sentence','After the object'],
+    answer:1,
+    explain:'"Independent" comes directly before the noun "animals" — this is the attributive position (before a noun).' },
+
+  { chapter:'adj', section:'Adjectives — Position', type:'open',
+    q:'Note: We use "become" to describe ___. Give an example from the textbook.',
+    answer:'"Become" describes a changing situation. Example: "Giant pandas may become extinct in the future."' },
+
+  // ── ADJECTIVES — FORMATION ──
+  { chapter:'adj', section:'Adjectives — Formation (Suffixes)', type:'mcq',
+    q:'Which suffix is added to "care" and "use" to form adjectives?',
+    opts:['-ness','-ful','-ly','-ion'],
+    answer:1,
+    explain:'The suffix -ful creates adjectives from nouns: care→careful, use→useful. The book lists -ful as a common adjective-forming suffix.' },
+
+  { chapter:'adj', section:'Adjectives — Formation (Suffixes)', type:'mcq',
+    q:'"That bag is useless." The suffix that forms "useless" from "use" is:',
+    opts:['-ful','-ous','-less','-ic'],
+    answer:2,
+    explain:'-less means "without". useless = use + -less. The suffix -less turns a noun into an adjective meaning lacking that quality.' },
+
+  { chapter:'adj', section:'Adjectives — Formation (Suffixes)', type:'mcq',
+    q:'Which adjective suffix is used in "impressive" and "energetic"?',
+    opts:['-ive and -ic','-ful and -less','-ed and -ing','-ous and -al'],
+    answer:0,
+    explain:'"Impressive" uses -ive (impress→impressive) and "energetic" uses -ic (energy→energetic). Both are common adjective-forming suffixes.' },
+
+  { chapter:'adj', section:'Adjectives — Formation (Suffixes)', type:'mcq',
+    q:'"I felt impressed when I saw the tall hotel." What type of word is "impressed"?',
+    opts:['A noun formed with -ion','A verb in past simple','An adjective formed with -ed','An adverb formed with -ly'],
+    answer:2,
+    explain:'"Impressed" is an adjective formed from the verb "impress" by adding -ed. Adjectives ending in -ed describe how people feel.' },
+
+  { chapter:'adj', section:'Adjectives — Formation (Suffixes)', type:'mcq',
+    q:'Which of the following is an adjective formed from a VERB using the suffix -ing?',
+    opts:['careful','useless','impressive','amazing'],
+    answer:3,
+    explain:'"Amazing" is formed from the verb "amaze" + -ing. Words formed with -ing from verbs describe things that cause a feeling.' },
+
+  { chapter:'adj', section:'Adjectives — Formation (Suffixes)', type:'open',
+    q:'List four suffixes used to form adjectives from verbs and nouns.',
+    answer:'-ful (careful), -less (useless), -ous (famous), -ic (energetic), -ive (impressive), -ed (impressed), -ing (amazing)' },
+
+  // ── ADJECTIVES — EXERCISE (page 178) ──
+  { chapter:'adj', section:'Adjectives — Exercise (p.178)', type:'mcq',
+    q:'"They saw a real ___ lion cub in a London department store window." (life)',
+    opts:['living','lively','live','lifeful'],
+    answer:2,
+    explain:'"Live" is the adjective used attributively before a noun meaning "alive/real/not recorded". It comes from the verb/noun live/life.' },
+
+  { chapter:'adj', section:'Adjectives — Exercise (p.178)', type:'mcq',
+    q:'"The lion was an ___ and extremely cooperative cat." (affection)',
+    opts:['affectionful','affectionate','affectioned','affectionly'],
+    answer:1,
+    explain:'"Affectionate" is formed from the noun "affection" by adding the suffix -ate. It means showing fondness or love.' },
+
+  { chapter:'adj', section:'Adjectives — Exercise (p.178)', type:'mcq',
+    q:'"He gave each of them a long and ___ embrace." (joy, love)',
+    opts:['joyful / loving','joyous / lovable','joyfully / loveful','joyful / loved'],
+    answer:0,
+    explain:'"Joyful" (joy + -ful) and "loving" (love + -ing) are both adjectives. "Joyfully" is an adverb, not an adjective.' },
+
+  { chapter:'adj', section:'Adjectives — Exercise (p.178)', type:'mcq',
+    q:'"Punxsutawney Phil is the most ___ groundhog in the world." (fame)',
+    opts:['famed','fameful','famous','famously'],
+    answer:2,
+    explain:'"Famous" is formed from "fame" + -ous. It means well-known. "Famously" is an adverb and cannot modify a noun.' },
+
+  { chapter:'adj', section:'Adjectives — Exercise (p.178)', type:'mcq',
+    q:'"He\'s a ___ and strong horse." (beauty)',
+    opts:['beauteous','beautiful','beautified','beautifully'],
+    answer:1,
+    explain:'"Beautiful" = beauty + -ful (with spelling change). It is an adjective and correctly describes the noun "horse".' },
+
+  { chapter:'adj', section:'Adjectives — Exercise (p.178)', type:'mcq',
+    q:'"All owns a very ___ young horse." (energy)',
+    opts:['energize','energized','energetically','energetic'],
+    answer:3,
+    explain:'"Energetic" = energy + -ic. Adjectives follow "very" to describe nouns. "Energetically" is an adverb, not used before nouns.' },
+
+  { chapter:'adj', section:'Adjectives — Exercise (p.178)', type:'mcq',
+    q:'"Many true stories demonstrate that horses are ___ human companions." (loyalty)',
+    opts:['loyally','loyalful','loyal','loyalous'],
+    answer:2,
+    explain:'"Loyal" is the adjective base form from "loyalty". No suffix is needed here — "loyal" already functions as an adjective.' },
+
+  // ── ALL / BOTH / NEITHER / NONE ──
+  { chapter:'conj', section:'All / Both / Neither / None', type:'mcq',
+    q:'"___ tigers, cheetahs, leopards, and lions are big cats." Which word fits?',
+    opts:['Both','Neither','All','None'],
+    answer:2,
+    explain:'"All" refers to more than two things/people. When listing four animals we use "all", not "both" (which is only for two things).' },
+
+  { chapter:'conj', section:'All / Both / Neither / None', type:'mcq',
+    q:'"___ cheetahs and leopards are fast animals." Which word fits?',
+    opts:['All','Both','Neither','None'],
+    answer:1,
+    explain:'"Both" is used to refer to exactly two things together. Here we talk about two animals: cheetahs and leopards.' },
+
+  { chapter:'conj', section:'All / Both / Neither / None', type:'mcq',
+    q:'"___ of the big cats can be domesticated. They are all wild animals." Which word fits?',
+    opts:['All','Both','Neither','None'],
+    answer:3,
+    explain:'"None" means not one of a group. It says not a single big cat can be domesticated.' },
+
+  { chapter:'conj', section:'All / Both / Neither / None', type:'mcq',
+    q:'"___ tigers nor lions can be domesticated." Which word begins this sentence?',
+    opts:['Both','All','Neither','None'],
+    answer:2,
+    explain:'"Neither...nor" is a paired conjunction used to make negative statements about two things simultaneously.' },
+
+  { chapter:'conj', section:'All / Both / Neither / None', type:'open',
+    q:'Write one example sentence for each: All, Both, Neither, None.',
+    answer:'All: All big cats are wild. Both: Both lions and tigers are big cats. Neither: Neither cheetahs nor leopards can be domesticated. None: None of the big cats make good pets.' },
+
+  // ── BOTH…AND / NEITHER…NOR / EITHER…OR ──
+  { chapter:'conj', section:'Both…and / Neither…nor / Either…or', type:'mcq',
+    q:'What type of words are "both...and", "neither...nor", and "either...or"?',
+    opts:['Prepositions','Paired conjunctions','Adverbs of frequency','Determiners'],
+    answer:1,
+    explain:'These are paired (correlative) conjunctions. They link two words, phrases, or clauses of the same type.' },
+
+  { chapter:'conj', section:'Both…and / Neither…nor / Either…or', type:'mcq',
+    q:'"My favorite animal is ___ an elephant ___ a camel." Which pair fits?',
+    opts:['both...and','neither...nor','either...or','all...and'],
+    answer:2,
+    explain:'"Either...or" presents a choice between two alternatives. It is used when referring to one or the other of two options.' },
+
+  { chapter:'conj', section:'Both…and / Neither…nor / Either…or', type:'mcq',
+    q:'"Both my father and his boss ___ present at the meeting." Which verb is correct?',
+    opts:['was','is','were','has been'],
+    answer:2,
+    explain:'"Both...and" always takes a PLURAL verb. "Both my father and his boss were present." (NOT was)' },
+
+  { chapter:'conj', section:'Both…and / Neither…nor / Either…or', type:'mcq',
+    q:'"Neither my uncle ___ my brothers want to see that documentary." Which word fills the blank?',
+    opts:['and','or','nor','but'],
+    answer:2,
+    explain:'"Neither" is always paired with "nor". They form the conjunction "neither...nor" to link two negative alternatives.' },
+
+  { chapter:'conj', section:'Both…and / Neither…nor / Either…or', type:'mcq',
+    q:'"Neither my brothers nor my uncle ___ to see that documentary." Which verb is correct?',
+    opts:['want','wants','are wanting','have wanted'],
+    answer:1,
+    explain:'With neither...nor the verb agrees with the subject CLOSER to it. "My uncle" is singular and closer to the verb → "wants".' },
+
+  { chapter:'conj', section:'Both…and / Neither…nor / Either…or', type:'mcq',
+    q:'When connecting two subjects with "both...and", the verb must be ___.',
+    opts:['singular always','plural always','singular if the first subject is singular','depends on the last subject'],
+    answer:1,
+    explain:'"Both...and" always requires a plural verb because it refers to two subjects together, making a plural subject.' },
+
+  { chapter:'conj', section:'Both…and / Neither…nor / Either…or', type:'open',
+    q:'Write a sentence about Prince Sultan bin Salman Al Saud and Majed Ahmed Abdullah using "both...and".',
+    answer:'Both Prince Sultan bin Salman Al Saud and Majed Ahmed Abdullah spent their childhood in Riyadh.' },
+
+  // ── FOOD VOCABULARY ──
+  { chapter:'food', section:'Vocabulary — Food (Quick Check p.155)', type:'mcq',
+    q:'What does "delicacy" mean?',
+    opts:['A common everyday food','An expensive or hard-to-find food','A poisonous substance in food','A food with a strong smell'],
+    answer:1,
+    explain:'A "delicacy" is a rare, expensive, or specially valued food. Examples include blowfish (fugu) or truffles.' },
+
+  { chapter:'food', section:'Vocabulary — Food (Quick Check p.155)', type:'mcq',
+    q:'What does "toxins" mean?',
+    opts:['Vitamins and minerals','Antioxidants','Poisons','Fragrances'],
+    answer:2,
+    explain:'Toxins are poisonous substances. In the food chapter, blowfish contains toxins deadly if the fish is not properly prepared.' },
+
+  { chapter:'food', section:'Vocabulary — Food (Quick Check p.155)', type:'mcq',
+    q:'"Having legal permission to do something" — which vocabulary word matches?',
+    opts:['maintain','peak','licensed','distinguish'],
+    answer:2,
+    explain:'"Licensed" means having official legal permission. A licensed chef has permission to prepare certain regulated foods.' },
+
+  { chapter:'food', section:'Vocabulary — Food (Quick Check p.155)', type:'mcq',
+    q:'"To keep something in good shape or condition" — which word matches?',
+    opts:['maintain','peak','aroma','toxin'],
+    answer:0,
+    explain:'"Maintain" means to keep something in its current good condition, e.g. maintaining the nutritional value of vegetables.' },
+
+  { chapter:'food', section:'Vocabulary — Food (Quick Check p.155)', type:'mcq',
+    q:'What does "peak" mean in the context of food and nutrition?',
+    opts:['The lowest nutritional value','A method of cooking','The highest point / best condition','A fragrant smell'],
+    answer:2,
+    explain:'"Peak" means the highest point or best condition. Fresh vegetables are at their nutritional peak when freshly picked.' },
+
+  { chapter:'food', section:'Vocabulary — Food (Quick Check p.155)', type:'mcq',
+    q:'What does "aroma" mean?',
+    opts:['A poison','A legal license','A fragrant pleasant smell','The highest point of flavor'],
+    answer:2,
+    explain:'"Aroma" means a pleasant or distinctive smell, especially of food or drink. A good aroma is one of the pleasures of eating.' },
+
+  { chapter:'food', section:'Vocabulary — Food (Quick Check p.155)', type:'mcq',
+    q:'"To be able to identify one thing from another" — which word matches?',
+    opts:['maintain','peak','aroma','distinguish'],
+    answer:3,
+    explain:'"Distinguish" means to recognize the difference between things — for example, to distinguish one flavor from another.' },
+
+  // ── COMPREHENSION — FOOD ──
+  { chapter:'food', section:'Comprehension — Food (True / False)', type:'mcq',
+    q:'TRUE or FALSE: "Victims of blowfish poisoning suffer months of illness before they die."',
+    opts:['True','False'],
+    answer:1,
+    explain:'FALSE. This statement is incorrect — victims of blowfish poisoning do NOT suffer months of illness before dying.' },
+
+  { chapter:'food', section:'Comprehension — Food (True / False)', type:'mcq',
+    q:'TRUE or FALSE: "Antioxidants can help prevent the development of heart disease."',
+    opts:['True','False'],
+    answer:0,
+    explain:'TRUE. Antioxidants can help prevent heart disease. This was confirmed as correct in the Quick Check comprehension section.' },
+
+  { chapter:'food', section:'Comprehension — Food (True / False)', type:'mcq',
+    q:'TRUE or FALSE: "Blueberries are the food richest in antioxidants."',
+    opts:['True','False'],
+    answer:1,
+    explain:'FALSE. While blueberries are rich in antioxidants, they are not necessarily the single richest food source.' },
+
+  { chapter:'food', section:'Comprehension — Food (True / False)', type:'mcq',
+    q:'TRUE or FALSE: "Fresh vegetables are at their nutritional peak when they are cooked."',
+    opts:['True','False'],
+    answer:1,
+    explain:'FALSE. Fresh vegetables are at their nutritional peak when freshly picked, not when cooked. Cooking can reduce vitamin content.' },
+
+  { chapter:'food', section:'Comprehension — Food (True / False)', type:'mcq',
+    q:'TRUE or FALSE: "Our taste buds are responsible for only 20 percent of what we think of as taste."',
+    opts:['True','False'],
+    answer:0,
+    explain:'TRUE. Our taste buds handle only about 20% of what we perceive as taste. The rest comes from smell and other senses.' },
+
+  { chapter:'food', section:'Comprehension — Food (True / False)', type:'mcq',
+    q:'TRUE or FALSE: "Cochineal has only been used as a dye for the last few decades."',
+    opts:['True','False'],
+    answer:1,
+    explain:'FALSE. Cochineal has been used for centuries — it dates back to the Aztecs and has been used in South and Central America for a very long time.' },
+
+  // ── PHRASAL VERBS ──
+  { chapter:'pv', section:'Phrasal Verbs — Structure (p.156)', type:'mcq',
+    q:'A phrasal verb is made up of:',
+    opts:['A noun + a preposition','A verb + a particle','An adjective + a suffix','A subject + a predicate'],
+    answer:1,
+    explain:'A phrasal verb = verb + particle. A particle is a word used as an adverb or preposition that gives the verb a new or different meaning.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Structure (p.156)', type:'mcq',
+    q:'"Didn\'t you like the dinner? You only picked ___ it." Which particle means "eat without enthusiasm"?',
+    opts:['up','on','at','out'],
+    answer:2,
+    explain:'"Pick at" = to eat only small amounts, without appetite or enthusiasm. E.g. "You only picked at it."' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Structure (p.156)', type:'mcq',
+    q:'"My sister ___ me for being a vegetarian." Which phrasal verb means "to tease"?',
+    opts:['picks at','picks on','picks out','picks up'],
+    answer:1,
+    explain:'"Pick on" = to tease or bother someone. "She picks on me" = she teases or bothers me.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Structure (p.156)', type:'mcq',
+    q:'"We need to ___ a restaurant for the celebration." Which phrasal verb means "to choose"?',
+    opts:['pick at','pick on','pick out','pick up'],
+    answer:2,
+    explain:'"Pick out" = to choose or select. "Pick out a restaurant" = choose a restaurant from the available options.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Structure (p.156)', type:'mcq',
+    q:'"Will you ___ a gallon of milk on your way home?" Which phrasal verb means "to get/buy"?',
+    opts:['pick at','pick on','pick out','pick up'],
+    answer:3,
+    explain:'"Pick up" = to get, buy, or collect something. "Pick up milk" = buy or collect milk on the way.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Separable vs Nonseparable', type:'mcq',
+    q:'With NONSEPARABLE phrasal verbs, the noun or pronoun must:',
+    opts:['Come between the verb and particle','Always follow the whole phrasal verb','Come before the verb','Can go anywhere in the sentence'],
+    answer:1,
+    explain:'With nonseparable phrasal verbs the object ALWAYS follows the particle. E.g. "I ran into Reema" — you CANNOT say "I ran Reema into".' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Separable vs Nonseparable', type:'mcq',
+    q:'Which of these is a NONSEPARABLE phrasal verb?',
+    opts:['cut up','burn off','run into','put on'],
+    answer:2,
+    explain:'"Run into" is nonseparable. "I ran into Reema" ✓ / "I ran Reema into" ✗. The other verbs listed are separable.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Separable vs Nonseparable', type:'mcq',
+    q:'With SEPARABLE phrasal verbs and a PRONOUN object, the pronoun must go:',
+    opts:['After the particle','Before the verb','Between the verb and the particle','Anywhere in the sentence'],
+    answer:2,
+    explain:'When a pronoun is used with a separable phrasal verb, it MUST go between verb and particle: "cut it up" ✓ / "cut up it" ✗.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Separable vs Nonseparable', type:'mcq',
+    q:'Which sentence is grammatically CORRECT?',
+    opts:['The chef cut up it.','The chef cut it up.','The chef cut into it up.','The chef it cut up.'],
+    answer:1,
+    explain:'"The chef cut it up." is correct. With a pronoun object and a separable phrasal verb, the pronoun must come between verb and particle.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Three-Word', type:'mcq',
+    q:'Three-word phrasal verbs consist of:',
+    opts:['Verb + particle only','Verb + particle + preposition','Verb + adjective + noun','Two verbs + a preposition'],
+    answer:1,
+    explain:'Three-word phrasal verbs = verb + particle + preposition. E.g. "cut down on", "get along with", "look forward to".' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Three-Word', type:'mcq',
+    q:'"The doctor says you must cut down ___ sugar." Which preposition completes this?',
+    opts:['in','at','on','of'],
+    answer:2,
+    explain:'"Cut down on" = to reduce the amount of something. Three-word phrasal verbs are always nonseparable: "cut down on sugar" ✓.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Three-Word', type:'mcq',
+    q:'Three-word phrasal verbs are ALWAYS:',
+    opts:['Separable','Nonseparable','Optional in placement','Followed by an adjective'],
+    answer:1,
+    explain:'Three-word phrasal verbs are always nonseparable. The noun or pronoun always comes AFTER the complete phrasal verb.' },
+
+  { chapter:'pv', section:'Phrasal Verbs — Three-Word', type:'open',
+    q:'Write two sentences using three-word phrasal verbs from the list (catch up on, get rid of, look forward to, run out of).',
+    answer:'Example: I need to catch up on my homework. / We have run out of time.' },
+
+  // ── QUANTITY EXPRESSIONS ──
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'mcq',
+    q:'Which quantifier is used ONLY with noncount nouns?',
+    opts:['many','a few','much','both'],
+    answer:2,
+    explain:'"Much" is used only with noncount nouns: "I don\'t eat much bread / How much milk?" For countable nouns we use "many".' },
+
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'mcq',
+    q:'Which quantifier is used ONLY with count nouns?',
+    opts:['much','a little','a few','enough'],
+    answer:2,
+    explain:'"A few" is used only with countable nouns: "a few tomatoes", "a few vegetables". For noncount nouns we use "a little".' },
+
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'mcq',
+    q:'Choose the correct sentence:',
+    opts:['How many milk do you drink?','How much bananas do you eat?','How much milk do you drink?','How many bread do you eat?'],
+    answer:2,
+    explain:'"Much" goes with noncount nouns (milk). "Many" goes with count nouns (bananas). So: "How much milk?" and "How many bananas?" are correct.' },
+
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'mcq',
+    q:'Which pair of quantifiers can be used with BOTH count and noncount nouns?',
+    opts:['many and much','a few and a little','a lot of and enough','few and little'],
+    answer:2,
+    explain:'"A lot of" and "enough" work with both: "a lot of eggs" (count), "a lot of bread" (noncount), "enough tomatoes", "enough water".' },
+
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'mcq',
+    q:'"I eat ___ eggs, but I don\'t eat ___ of bread." Which pair is correct?',
+    opts:['much / a lot','a lot of / a lot','many / much','a few / a little'],
+    answer:1,
+    explain:'"A lot of" works with both count nouns (eggs) and noncount nouns (bread). "I eat a lot of eggs, but I don\'t eat a lot of bread." ✓' },
+
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'mcq',
+    q:'Which sentence is grammatically CORRECT?',
+    opts:['How many milk do you drink?','How much tomatoes do you eat?','I eat many bread every day.','I need a few more tomatoes.'],
+    answer:3,
+    explain:'"A few" + count noun (tomatoes) is correct. "Many milk" ✗ (milk is noncount), "much tomatoes" ✗ (tomatoes are countable).' },
+
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'mcq',
+    q:'"I don\'t drink ___ water." Which word correctly fills the blank?',
+    opts:['many','a few','enough','few'],
+    answer:2,
+    explain:'"Enough" works with both count and noncount nouns. "I don\'t drink enough water" = the amount of water is insufficient.' },
+
+  { chapter:'qty', section:'Expressions of Quantity (p. – Food chapter)', type:'open',
+    q:'Complete these sentences with the correct quantifier (much / many / a few / a little / a lot of / enough): 1) I eat ___ vegetables every day. 2) How ___ cheese do you need? 3) She has ___ friends at school.',
+    answer:'1) I eat a lot of vegetables. 2) How much cheese do you need? 3) She has a few friends at school.' },
+
+];
+
+// ── index each question ──
+questions.forEach((q,i)=>{ q.idx=i; });
+
+// ── helpers ──
+function getFiltered(){
+  return currentFilter==='all' ? questions : questions.filter(q=>q.chapter===currentFilter);
+}
+function groupBy(arr,key){
+  return arr.reduce((acc,q)=>{ (acc[q[key]]||(acc[q[key]]=[])).push(q); return acc; },{});
+}
+function scoreEmoji(c,t){
+  const p=t?c/t:0;
+  return p>=.9?'🏆 Outstanding!':p>=.7?'🎉 Great job!':p>=.5?'📚 Keep studying!':'💪 Don\'t give up!';
+}
+
+function buildFeedback(q,chosen){
+  const isRight=chosen===q.answer;
+  if(isRight){
+    return `<div class="fb-panel fb-correct"><div class="fb-icon">✅</div><div class="fb-text"><strong>Correct!</strong>${q.explain?' — '+q.explain:''}</div></div>`;
+  } else {
+    return `<div class="fb-panel fb-wrong"><div class="fb-icon">❌</div><div class="fb-text"><strong>Incorrect.</strong> Correct answer: <strong>${q.opts[q.answer]}</strong>${q.explain?'<br>💡 '+q.explain:''}</div></div>`;
+  }
+}
+
+// ── MAIN RENDER ──
+function render(){
+  const container=document.getElementById('quizContainer');
+  const filtered=getFiltered();
+  const groups=groupBy(filtered,'section');
+  let html='';
+
+  const mcqs=filtered.filter(q=>q.type==='mcq');
+  const done=mcqs.filter(q=>typeof answered[q.idx]==='number').length;
+  const correct=mcqs.filter(q=>answered[q.idx]===q.answer).length;
+  updateProgress(done,mcqs.length);
+
+  if(done===mcqs.length && mcqs.length>0){
+    html+=`<div class="scoreboard visible">
+      <div class="score-big">${correct} / ${mcqs.length}</div>
+      <div class="score-label">Correct answers out of multiple-choice questions</div>
+      <div style="margin-top:14px;font-size:1.3rem">${scoreEmoji(correct,mcqs.length)}</div>
+    </div>`;
+  }
+  html+=`<div class="controls-row">
+    <button class="btn-primary" onclick="revealAll()">👁 Reveal All Answers</button>
+    <button class="btn-secondary" onclick="resetAll()">🔄 Try Again</button>
+  </div>`;
+
+  let delay=0;
+  Object.entries(groups).forEach(([section,qs])=>{
+    html+=`<div class="section-title">${section} <span class="badge">${qs.length} question${qs.length!==1?'s':''}</span></div>`;
+    qs.forEach(q=>{ html+=renderCard(q,delay++); });
+  });
+  container.innerHTML=html;
+}
+
+function renderCard(q,delay){
+  const chosen=answered[q.idx];
+  const hasChosen=typeof chosen==='number';
+  const revealed=chosen==='revealed';
+  const letters=['A','B','C','D'];
+  let body='';
+
+  if(q.type==='mcq'){
+    body+='<div class="options">';
+    q.opts.forEach((opt,oi)=>{
+      let cls='opt';
+      if(hasChosen){
+        if(oi===chosen && chosen===q.answer) cls+=' correct';
+        else if(oi===chosen) cls+=' wrong';
+      }
+      body+=`<button class="${cls}" onclick="choose(${q.idx},${oi})">
+        <span class="opt-letter">${letters[oi]}</span>${opt}
+      </button>`;
+    });
+    body+='</div>';
+    if(hasChosen){
+      body+=buildFeedback(q,chosen);
+      body+=`<div class="change-hint">💡 You can change your answer by clicking another option</div>`;
+    }
+  } else {
+    const vis=revealed?' visible':'';
+    body+=`<button class="reveal-btn" onclick="revealAnswer(${q.idx})">
+      ${revealed?'✅ Answer Revealed':'👁 Reveal Answer'}
+    </button>
+    <div class="answer-box${vis}"><strong>Answer:</strong> ${q.answer}</div>`;
+  }
+
+  const typeLabel=q.type==='mcq'?'Multiple Choice':'Open Answer';
+  const typeCls=q.type==='mcq'?'mcq':'open';
+
+  return `<div class="q-card" style="animation-delay:${delay*.04}s">
+    <div class="q-header">
+      <div class="q-num">${q.idx+1}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-type ${typeCls}">${typeLabel}</div>
+    </div>
+    <div class="q-body">${body}</div>
+  </div>`;
+}
+
+function choose(idx,opt){
+  answered[idx]=opt;
+  const q=questions[idx];
+  let card=null;
+  document.querySelectorAll('.q-card').forEach(c=>{
+    if(c.querySelector(`[onclick="choose(${idx},0)"]`)) card=c;
+  });
+  if(!card){ render(); return; }
+  card.querySelectorAll('.opt').forEach((btn,oi)=>{
+    btn.className='opt';
+    if(oi===opt && opt===q.answer) btn.classList.add('correct');
+    else if(oi===opt) btn.classList.add('wrong');
+  });
+  const body=card.querySelector('.q-body');
+  body.querySelectorAll('.fb-panel,.change-hint').forEach(el=>el.remove());
+  const wrap=document.createElement('div');
+  wrap.innerHTML=buildFeedback(q,opt)+`<div class="change-hint">💡 You can change your answer by clicking another option</div>`;
+  body.appendChild(wrap);
+  updateProgressFromState();
+}
+
+function updateProgressFromState(){
+  const f=getFiltered();
+  const mcqs=f.filter(q=>q.type==='mcq');
+  updateProgress(mcqs.filter(q=>typeof answered[q.idx]==='number').length,mcqs.length);
+}
+function revealAnswer(idx){ answered[idx]='revealed'; render(); }
+function revealAll(){
+  getFiltered().forEach(q=>{
+    if(answered[q.idx]===undefined)
+      answered[q.idx]=(q.type==='mcq')?q.answer:'revealed';
+  });
+  render();
+}
+function resetAll(){ answered={}; render(); }
+function filterChapter(ch,btn){
+  currentFilter=ch;
+  document.querySelectorAll('#chapterTabs .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  answered={}; render();
+}
+function updateProgress(done,total){
+  const pct=total?(done/total*100):0;
+  const fill=document.getElementById('progressFill');
+  const lbl=document.getElementById('progressText');
+  if(fill) fill.style.width=pct+'%';
+  if(lbl)  lbl.textContent=`${done} / ${total}`;
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme',cur==='light'?'dark':'light');
+}
+function switchMode(mode){
+  currentMode=mode;
+  document.getElementById('modeBrowse').classList.toggle('active',mode==='browse');
+  document.getElementById('modeRandom').classList.toggle('active',mode==='random');
+  document.getElementById('browseView').style.display=mode==='browse'?'':'none';
+  document.getElementById('randomQuiz').style.display=mode==='random'?'':'none';
+  document.getElementById('chapterTabs').style.display=mode==='browse'?'':'none';
+  if(mode==='random'){
+    document.getElementById('rqSetup').style.display='';
+    document.getElementById('rqGame').style.display='none';
+    document.getElementById('rqResult').style.display='none';
+  }
+}
+
+// ── RANDOM QUIZ ──
+let rqFilter='all', rqPool=[], rqIdx=0, rqAnswers={};
+function setRqFilter(ch,btn){
+  rqFilter=ch;
+  document.querySelectorAll('#randomQuiz .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function startRandom(){
+  let pool=questions.filter(q=>q.type==='mcq');
+  if(rqFilter!=='all') pool=pool.filter(q=>q.chapter===rqFilter);
+  if(!pool.length){ alert('No questions found!'); return; }
+  rqPool=shuffle(pool); rqIdx=0; rqAnswers={};
+  document.getElementById('rqSetup').style.display='none';
+  document.getElementById('rqResult').style.display='none';
+  document.getElementById('rqGame').style.display='';
+  renderRqCard();
+}
+function renderRqCard(){
+  const q=rqPool[rqIdx], total=rqPool.length;
+  const chosen=rqAnswers[rqIdx], hasAns=chosen!==undefined;
+  const letters=['A','B','C','D'];
+  document.getElementById('rqCounter').textContent=`Question ${rqIdx+1} / ${total}`;
+  let dots='';
+  rqPool.forEach((_,i)=>{
+    let cls='rq-dot';
+    if(i===rqIdx) cls+=' current';
+    else if(rqAnswers[i]!==undefined) cls+=(rqAnswers[i]===rqPool[i].answer)?' correct':' wrong';
+    dots+=`<div class="${cls}" title="Q${i+1}"></div>`;
+  });
+  document.getElementById('rqDots').innerHTML=dots;
+  const card=document.getElementById('rqCard');
+  card.className='rq-card'+(hasAns?(chosen===q.answer?' answered-correct':' answered-wrong'):'');
+  document.getElementById('rqQnum').textContent=`Question ${rqIdx+1} of ${total}`;
+  document.getElementById('rqQuestion').innerHTML=q.q;
+  let opts='';
+  q.opts.forEach((opt,oi)=>{
+    let cls='rq-opt';
+    if(hasAns){
+      if(oi===chosen && chosen===q.answer) cls+=' correct';
+      else if(oi===chosen) cls+=' wrong';
+      else cls+=' dim';
+    }
+    opts+=`<button class="${cls}" onclick="rqChoose(${oi})" ${hasAns?'disabled':''}>
+      <span class="rq-opt-letter">${letters[oi]}</span>${opt}
+    </button>`;
+  });
+  document.getElementById('rqOptions').innerHTML=opts;
+  const fb=document.getElementById('rqFeedback');
+  if(hasAns){
+    const isRight=chosen===q.answer;
+    if(isRight){
+      fb.className='rq-feedback show correct-fb';
+      fb.innerHTML=`✅ <strong>Correct!</strong>${q.explain?' — '+q.explain:''}`;
+    } else {
+      fb.className='rq-feedback show wrong-fb';
+      fb.innerHTML=`❌ <strong>Incorrect.</strong> Correct answer: <strong>${q.opts[q.answer]}</strong>${q.explain?'<br>💡 '+q.explain:''}`;
+    }
+  } else { fb.className='rq-feedback'; fb.innerHTML=''; }
+  document.getElementById('rqPrev').disabled=rqIdx===0;
+  const nextBtn=document.getElementById('rqNext');
+  if(rqIdx===total-1){
+    nextBtn.textContent='Finish & Results 🏁';
+    nextBtn.onclick=endRandom;
+  } else {
+    nextBtn.textContent='Next →';
+    nextBtn.onclick=()=>rqNav(1);
+  }
+}
+function rqChoose(opt){
+  if(rqAnswers[rqIdx]!==undefined)return;
+  rqAnswers[rqIdx]=opt; renderRqCard();
+}
+function rqNav(dir){
+  const n=rqIdx+dir;
+  if(n<0||n>=rqPool.length)return;
+  rqIdx=n; renderRqCard();
+}
+function endRandom(){
+  const total=rqPool.length;
+  const correct=rqPool.filter((q,i)=>rqAnswers[i]===q.answer).length;
+  const pct=total?correct/total:0;
+  document.getElementById('rqGame').style.display='none';
+  document.getElementById('rqResult').style.display='';
+  document.getElementById('rqReview').style.display='none';
+  document.getElementById('rqScoreBig').textContent=`${correct} / ${total}`;
+  document.getElementById('rqScoreSub').textContent='Correct answers';
+  document.getElementById('rqEmoji').textContent=pct>=.9?'🏆':pct>=.7?'🎉':pct>=.5?'📚':'💪';
+}
+function reviewRandom(){
+  const rev=document.getElementById('rqReview');
+  rev.style.display=rev.style.display==='none'?'':'none';
+  if(rev.style.display==='none')return;
+  const letters=['A','B','C','D'];
+  let html=`<div class="section-title" style="margin-bottom:16px">Review Answers <span class="badge">${rqPool.length} question${rqPool.length!==1?'s':''}</span></div>`;
+  rqPool.forEach((q,i)=>{
+    const chosen=rqAnswers[i];
+    const isRight=chosen===q.answer;
+    const status=chosen===undefined?'⚪ Not answered':isRight?'✅ Correct':'❌ Wrong';
+    const border=chosen===undefined?'var(--border)':isRight?'var(--green)':'var(--red)';
+    html+=`<div style="background:var(--card);border:1.5px solid ${border};border-radius:16px;padding:18px 20px;margin-bottom:14px">
+      <div style="font-size:.75rem;color:var(--muted);font-weight:700;margin-bottom:6px">Q${i+1} · ${status}</div>
+      <div style="font-weight:700;margin-bottom:12px;line-height:1.6">${q.q}</div>
+      <div style="display:grid;gap:7px">`;
+    q.opts.forEach((opt,oi)=>{
+      let bg='var(--surface)',col='var(--text)',brd='var(--border)';
+      if(oi===q.answer){ bg='rgba(34,197,94,.1)'; col='var(--green)'; brd='var(--green)'; }
+      else if(oi===chosen&&!isRight){ bg='rgba(239,68,68,.1)'; col='var(--red)'; brd='var(--red)'; }
+      html+=`<div style="padding:8px 14px;border-radius:9px;border:1.5px solid ${brd};background:${bg};color:${col};font-size:.86rem;font-weight:600;display:flex;gap:8px;align-items:center">
+        <span style="min-width:24px;height:24px;border-radius:6px;background:${brd};color:#fff;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:800">${letters[oi]}</span>${opt}
+      </div>`;
+    });
+    html+='</div>';
+    if(q.explain) html+=`<div style="margin-top:10px;padding:10px 14px;border-radius:9px;background:rgba(59,130,246,.08);font-size:.82rem;color:var(--accent)">💡 ${q.explain}</div>`;
+    html+='</div>';
+  });
+  rev.innerHTML=html;
+}
+
+render();
+document.getElementById('randomQuiz').style.display='none';
+</script>
+</body>
+</html>
